@@ -63,7 +63,7 @@ guest@gnome:~$ cat careers.md
 
 A small team where everyone owns systems end to end, from research to production.
 
-- You'd write the strategy, the risk check that stops it, and the dashboard that shows why.
+- You'd write the strategy, attach some risk policies, and launch.
 - Latency is measured, not guessed.
 - Production code is the backtest code.
 
