@@ -11,7 +11,7 @@
 
 **Gnome Trading Group**
 
-Electronic trading: market making and liquidity taking.<br>
+We trade electronically, making markets and taking liquidity.<br>
 Digital assets · prediction markets · equities · options
 
 [gnometrading.group](https://gnometrading.group) · `contact@gnometrading.group`
@@ -41,19 +41,24 @@ guest@gnome:~$ cat workshop/README.md
                    └──────────────────────────────────┘
 ```
 
+Market data comes in from each venue over websockets. Shards build the order
+books, write minute files for research, and multicast books to trading
+sessions. A session runs one strategy, the OMS and risk checks in a single
+process, and journals everything it sees and does. Orders go out through
+gateways, which handle signing, rate limits and order state for each venue.
+
 ```console
-guest@gnome:~$ grep -h '' workshop/*.md | shuf -n 5
+guest@gnome:~$ cat workshop/design.md
 ```
 
-> **Globally sequenced.** Every tick, intent, order and fill in a session takes the next sequenced number. 
->
-> **Nothing allocates.** The hot path is zero-garbage, all in Java.
->
-> **Same code, four places.** Research, backtest, paper and live run an identical runtime.
->
-> **Strategies never send orders.** They publish an intent -- order management systems decide what to execute.
-
-<sub>The full notes live on the website, somewhere.</sub>
+- Market data, strategy intents, orders and fills in a session all go through
+  one sequencer, so replaying the journal reproduces the session exactly.
+- The trading path is Java and doesn't allocate after startup, so there are no
+  GC pauses.
+- Research, backtests, paper and live trading all run the same runtime. A
+  backtest isn't a separate model of the strategy.
+- Strategies don't send orders. They state the position they want, and the
+  OMS decides how to get there.
 
 <br>
 
@@ -61,23 +66,11 @@ guest@gnome:~$ grep -h '' workshop/*.md | shuf -n 5
 guest@gnome:~$ cat careers.md
 ```
 
-A small team where everyone owns systems end to end, from research to production.
-
-- You'd write the strategy, attach some risk policies, and launch.
-- Latency is measured, not guessed.
-- Production code is the backtest code.
-
-If that sounds like your kind of problem: `contact@gnometrading.group`
+We're a small team, and everyone works on both research and production. If you
+want to work with us, email `contact@gnometrading.group`.
 
 <br>
 
-```console
-guest@gnome:~$ ls repos/
-ls: cannot open directory 'repos/': Permission denied
-
-guest@gnome:~$ █
-```
-
 <div align="center">
-<sub><a href="https://gnometrading.group">gnometrading.group</a> · some things here are hidden.</sub>
+<sub><a href="https://gnometrading.group">gnometrading.group</a></sub>
 </div>
