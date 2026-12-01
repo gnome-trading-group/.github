@@ -45,13 +45,13 @@ guest@gnome:~$ cat workshop/README.md
 guest@gnome:~$ grep -h '' workshop/*.md | shuf -n 5
 ```
 
-> **Strategies never send orders.** They publish an intent -- order management systems decide what to execute.
->
 > **Globally sequenced.** Every tick, intent, order and fill in a session takes the next sequenced number. 
 >
-> **Nothing allocates.** The hot path is zero-garbage.
+> **Nothing allocates.** The hot path is zero-garbage, all in Java.
 >
-> **Same code, four places.** Research, backtest, paper and live run an identical runtime. Only the data and the fills change.
+> **Same code, four places.** Research, backtest, paper and live run an identical runtime.
+>
+> **Strategies never send orders.** They publish an intent -- order management systems decide what to execute.
 
 <sub>The full notes live on the website, somewhere.</sub>
 
